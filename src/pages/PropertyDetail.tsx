@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { PROPERTIES } from '../data/properties'
+import PropertyImage from '../components/PropertyImage'
 
 export default function PropertyDetail() {
   const { id } = useParams()
@@ -55,11 +56,7 @@ export default function PropertyDetail() {
       {/* Hero image */}
       <div className="max-w-5xl mx-auto px-4">
         <div className="relative rounded-2xl overflow-hidden h-80 sm:h-[420px]">
-          <img
-            src={property.imageUrl}
-            alt={property.title}
-            className="w-full h-full object-cover"
-          />
+          <PropertyImage property={property} className="w-full h-full" />
           <div className="absolute top-4 left-4 flex gap-2">
             <span
               className={`text-sm font-semibold px-3 py-1.5 rounded-full ${

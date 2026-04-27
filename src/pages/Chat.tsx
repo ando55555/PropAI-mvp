@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import PropertyImage from '../components/PropertyImage'
 import { Send, Sparkles, Bot, User, RefreshCw } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { AI_SUGGESTIONS, PROPERTIES } from '../data/properties'
@@ -177,11 +178,7 @@ export default function Chat() {
                           onClick={() => navigate(`/property/${p.id}`)}
                           className="w-full flex gap-3 bg-white border border-gray-100 rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow text-left"
                         >
-                          <img
-                            src={p.imageUrl}
-                            alt={p.title}
-                            className="w-20 h-16 rounded-lg object-cover shrink-0"
-                          />
+                          <PropertyImage property={p} className="w-20 h-16 rounded-lg shrink-0" />
                           <div className="flex-1 min-w-0">
                             <p className="font-semibold text-gray-900 text-sm line-clamp-1">{p.title}</p>
                             <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">

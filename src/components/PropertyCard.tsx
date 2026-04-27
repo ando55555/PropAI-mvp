@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Bed, Bath, Square, MapPin, Clock } from 'lucide-react'
 import type { Property } from '../data/properties'
+import PropertyImage from './PropertyImage'
 
 interface Props {
   property: Property
@@ -15,11 +16,7 @@ export default function PropertyCard({ property }: Props) {
       className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col"
     >
       <div className="relative overflow-hidden h-52">
-        <img
-          src={property.imageUrl}
-          alt={property.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+        <PropertyImage property={property} className="w-full h-full group-hover:scale-105 transition-transform duration-500" />
         <div className="absolute top-3 left-3 flex gap-2 flex-wrap">
           <span
             className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
